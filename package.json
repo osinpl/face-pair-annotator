@@ -1,0 +1,37 @@
+{
+  "name": "face-pair-annotator",
+  "version": "0.1.0",
+  "private": true,
+  "main": "server.js",
+  "description": "Aplikacja do anotacji par obrazow (oryginal + zmodyfikowany) z workflow anotacja -> recenzja.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:kill-ports": "bash scripts/kill-dev-ports.sh",
+    "postinstall": "node scripts/postinstall-prisma.js",
+    "dev": "npm run dev:kill-ports && npm run build --workspace @fpa/shared && npm run db:generate --workspace @fpa/server && npm run dev --workspace @fpa/server & npm run dev --workspace @fpa/web",
+    "dev:server": "npm run dev --workspace @fpa/server",
+    "dev:web": "npm run dev --workspace @fpa/web",
+    "build": "node scripts/hostinger-build.js",
+    "build:full": "npm run build --workspace @fpa/shared && npm run build --workspace @fpa/server && npm run build --workspace @fpa/web",
+    "build:hostinger": "npm run build --workspace @fpa/shared && npm run build --workspace @fpa/server && npm run db:seed:build --workspace @fpa/server && npm run build --workspace @fpa/web",
+    "build:deploy": "npm run build",
+    "start": "UV_THREADPOOL_SIZE=1 node server.js",
+    "package:hostinger": "bash scripts/package-hostinger.sh",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace @fpa/server",
+    "db:seed": "npm run db:seed --workspace @fpa/server",
+    "db:reset": "npm run db:reset --workspace @fpa/server"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "prisma": "6.19.3"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-darwin-arm64": "^4.60.4"
+  }
+}

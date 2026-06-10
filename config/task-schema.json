@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "title": "Ocena par obrazow twarzy (oryginal vs zmodyfikowany)",
+  "locale": "pl",
+  "steps": {
+    "step1": {
+      "id": "step1",
+      "label": "Czy widzisz roznice miedzy obrazami?",
+      "type": "boolean",
+      "required": true,
+      "help": "Ocena subiektywna. Porownaj oryginal i obraz zmodyfikowany. Roznica to kazda zauwazalna zmiana ksztaltu, tekstury, koloru, oswietlenia lub ekspresji. Skorzystaj z trybu nakladki/suwaka, aby latwiej wychwycic zmiany."
+    },
+    "step2": {
+      "id": "step2",
+      "label": "Czy obraz zmodyfikowany wyglada naturalnie i realistycznie?",
+      "type": "scale",
+      "required": true,
+      "help": "Oceniaj sam obraz zmodyfikowany pod katem artefaktow i sztucznosci, niezaleznie od tego czy widac roznice wobec oryginalu."
+    },
+    "step3": {
+      "id": "step3",
+      "label": "Czy zauwazasz zmiane emocji/ekspresji twarzy?",
+      "type": "boolean",
+      "required": false,
+      "showIf": { "step1": true },
+      "help": "Pomijane, gdy w Kroku 1 wybrano NIE."
+    },
+    "step4": {
+      "id": "step4",
+      "label": "Zaznacz wszystkie obszary, w ktorych wystepuje zmiana",
+      "type": "regions",
+      "required": false,
+      "showIf": { "step1": true },
+      "help": "Bbox/polygon ma pokrywac caly obszar zmiany, ale byc maksymalnie ograniczony do tego obszaru. Nie zaznaczaj calej twarzy, jesli zmiana dotyczy tylko fragmentu (np. policzek, usta, oko). Sasiadujace obszary znakuj osobno wg listy regionow."
+    }
+  },
+  "naturalnessScale": [
+    { "value": 1, "label": "nienaturalny / widoczne artefakty", "shortcut": "1" },
+    { "value": 2, "label": "czesciowo naturalny", "shortcut": "2" },
+    { "value": 3, "label": "naturalny", "shortcut": "3" }
+  ],
+  "faceRegions": [
+    { "id": "forehead", "label": "Czolo", "shortcut": "q", "color": "#e6194b" },
+    { "id": "brow_left", "label": "Brew lewa", "shortcut": "w", "color": "#3cb44b" },
+    { "id": "brow_right", "label": "Brew prawa", "shortcut": "e", "color": "#ffe119" },
+    { "id": "eye_left", "label": "Oko lewe", "shortcut": "r", "color": "#4363d8" },
+    { "id": "eye_right", "label": "Oko prawe", "shortcut": "y", "color": "#f58231" },
+    { "id": "nose", "label": "Nos", "shortcut": "a", "color": "#911eb4" },
+    { "id": "cheek_left", "label": "Policzek lewy", "shortcut": "s", "color": "#46f0f0" },
+    { "id": "cheek_right", "label": "Policzek prawy", "shortcut": "d", "color": "#f032e6" },
+    { "id": "mouth", "label": "Usta", "shortcut": "m", "color": "#bcf60c" },
+    { "id": "chin_jaw", "label": "Broda / zuchwa", "shortcut": "g", "color": "#fabebe" },
+    { "id": "ear_left", "label": "Ucho lewe", "shortcut": "z", "color": "#008080" },
+    { "id": "ear_right", "label": "Ucho prawe", "shortcut": "x", "color": "#e6beff" },
+    { "id": "hair", "label": "Wlosy", "shortcut": "c", "color": "#9a6324" },
+    { "id": "skin_texture", "label": "Tekstura skory", "shortcut": "v", "color": "#808000" },
+    { "id": "other", "label": "Inne", "shortcut": "i", "color": "#808080" }
+  ],
+  "emotions": [
+    { "id": "neutral", "label": "Neutralna" },
+    { "id": "happy", "label": "Radosc" },
+    { "id": "sad", "label": "Smutek" },
+    { "id": "angry", "label": "Zlosc" },
+    { "id": "surprised", "label": "Zaskoczenie" },
+    { "id": "fearful", "label": "Strach" },
+    { "id": "disgusted", "label": "Obrzydzenie" },
+    { "id": "contempt", "label": "Pogarda" },
+    { "id": "other", "label": "Inna / nieokreslona" }
+  ],
+  "qualityArtifactTag": {
+    "id": "quality_artifact",
+    "label": "Zmiana wynika z jakosci obrazu (kompresja/szum)",
+    "shortcut": "k"
+  },
+  "globalExpression": {
+    "id": "global_expression",
+    "label": "Ogolnie inna ekspresja, bez mozliwosci wskazania konkretnego elementu",
+    "shortcut": "9"
+  },
+  "shortcuts": {
+    "step1_yes": "y",
+    "step1_no": "n",
+    "step3_yes": "y",
+    "step3_no": "n",
+    "tool_bbox": "b",
+    "tool_polygon": "p",
+    "delete_shape": "Delete",
+    "undo": "mod+z",
+    "redo": "mod+shift+z",
+    "zoom_in": "+",
+    "zoom_out": "-",
+    "fullscreen": "F",
+    "brightness_up": "]",
+    "brightness_down": "[",
+    "contrast_up": ".",
+    "contrast_down": ",",
+    "submit_next": "Enter",
+    "cancel": "Escape",
+    "toggle_help": "?",
+    "toggle_overlay": "o"
+  },
+  "distortionExamples": [
+    "Rozmycie lub nienaturalne wygladzenie skory (utrata tekstury).",
+    "Artefakty na krawedziach (halo, podwojne kontury).",
+    "Niespojne oswietlenie / cienie wzgledem reszty twarzy.",
+    "Asymetria oczu, znieksztalcone zeby lub uszy.",
+    "Widoczne slady laczenia (seams) lub powtarzalne wzory."
+  ]
+}

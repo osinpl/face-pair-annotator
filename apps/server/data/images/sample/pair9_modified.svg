@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#1f2937"/>
+  <ellipse cx="200" cy="210" rx="120" ry="150" fill="#d4a574"/>
+  
+  <circle cx="155" cy="180" r="12" fill="#111"/>
+  <circle cx="245" cy="180" r="12" fill="#111"/>
+  
+  
+  <path d="M 115 135 L 185 150" stroke="#3b2a1a" stroke-width="6" fill="none"/>
+  <path d="M 285 135 L 215 150" stroke="#3b2a1a" stroke-width="6" fill="none"/>
+  <path d="M 200 185 L 190 230 L 210 230 Z" fill="#caa472"/>
+  <path d="M 150 262 Q 175 252 200 262 Q 225 272 250 262" stroke="#7a2e2e" stroke-width="8" fill="none"/>
+  <text x="200" y="385" font-family="sans-serif" font-size="16" fill="#9ca3af" text-anchor="middle">pair9 modified (disgusted)</text>
+</svg>

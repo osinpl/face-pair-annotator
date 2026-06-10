@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.npm/
+.hostinger-stage/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+.dist/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Database / runtime data (portable, recreated via seed)
+apps/server/data/*.db
+apps/server/data/*.db-journal
+apps/server/prisma/*.db
+apps/server/prisma/*.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

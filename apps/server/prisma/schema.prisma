@@ -1,0 +1,133 @@
+// Prisma schema for Face Pair Annotator.
+//
+// First implementation uses SQLite (portable, zero-config). To switch to
+// PostgreSQL in production, change `provider` below to "postgresql" and set a
+// Postgres connection string in DATABASE_URL (.env). The data model avoids
+// native enums and the Json type (unsupported on SQLite): status/role/decision
+// are plain Strings (validated with Zod) and JSON payloads are stored as String.
+
+generator client {
+  provider      = "prisma-client-js"
+  // Hostinger = Linux (Debian). "native" = lokalny dev (macOS/Windows).
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String             @id @default(cuid())
+  email             String             @unique
+  name              String
+  passwordHash      String
+  role              String             @default("ANNOTATOR")
+  active            Boolean            @default(true)
+  createdAt         DateTime           @default(now())
+  assignments       Assignment[]
+  annotations       Annotation[]
+  reviews           Review[]
+  datasetAnnotators DatasetAnnotator[]
+}
+
+model Dataset {
+  id             String             @id @default(cuid())
+  name           String
+  rootDir        String
+  manifestSource String?
+  createdAt      DateTime           @default(now())
+  pairs          Pair[]
+  annotators     DatasetAnnotator[]
+}
+
+model DatasetAnnotator {
+  id        String   @id @default(cuid())
+  datasetId String
+  dataset   Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([datasetId, userId])
+  @@index([datasetId])
+}
+
+model Pair {
+  id           String       @id @default(cuid())
+  datasetId    String
+  dataset      Dataset      @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  originalPath String
+  modifiedPath String
+  order        Int          @default(0)
+  metadata     String? // JSON-encoded
+  createdAt    DateTime     @default(now())
+  assignments  Assignment[]
+  annotations  Annotation[]
+
+  @@index([datasetId])
+}
+
+model Assignment {
+  id        String   @id @default(cuid())
+  pairId    String
+  pair      Pair     @relation(fields: [pairId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([pairId, userId])
+  @@index([userId])
+  @@index([status])
+}
+
+model Annotation {
+  id                  String   @id @default(cuid())
+  pairId              String
+  pair                Pair     @relation(fields: [pairId], references: [id], onDelete: Cascade)
+  authorId            String
+  author              User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  version             Int      @default(1)
+  status              String   @default("DRAFT")
+  step1HasDifferences Boolean?
+  step2Naturalness    Int?
+  step3EmotionChanged Boolean?
+  step3EmotionFrom    String?
+  step3EmotionTo      String?
+  globalExpression    Boolean  @default(false)
+  durationMs          Int?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  regions             Region[]
+  reviews             Review[]
+
+  @@unique([pairId, authorId])
+  @@index([status])
+}
+
+model Region {
+  id                String     @id @default(cuid())
+  annotationId      String
+  annotation        Annotation @relation(fields: [annotationId], references: [id], onDelete: Cascade)
+  type              String // BBOX | POLYGON
+  faceRegion        String
+  geometry          String // JSON-encoded geometry
+  isQualityArtifact Boolean    @default(false)
+
+  @@index([annotationId])
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  annotationId String
+  annotation   Annotation @relation(fields: [annotationId], references: [id], onDelete: Cascade)
+  reviewerId   String
+  reviewer     User     @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+  decision     String // APPROVED | REJECTED | EDITED
+  comment      String?
+  createdAt    DateTime @default(now())
+
+  @@index([annotationId])
+}
